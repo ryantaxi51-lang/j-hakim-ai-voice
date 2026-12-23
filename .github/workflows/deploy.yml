@@ -1,0 +1,42 @@
+name: Build and publish J. HAKIM AI VOICE
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: j-hakim-ai-voice-pages
+  cancel-in-progress: true
+
+jobs:
+  build-and-publish:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out source
+        uses: actions/checkout@v4
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - name: Extract source archive
+        run: unzip -q source/J_HAKIM_AI_VOICE_WEB.zip -d workspace
+
+      - name: Install dependencies
+        working-directory: workspace/J_HAKIM_AI_VOICE_WEB
+        run: npm install --no-audit --no-fund
+
+      - name: Build website
+        working-directory: workspace/J_HAKIM_AI_VOICE_WEB
+        run: npm run build
+
+      - name: Publish website
+        uses: peaceiris/actions-gh-pages@v4
+        with:
+          github_token: ${{ secrets.GITHUB_TOKEN }}
+          publish_dir: workspace/J_HAKIM_AI_VOICE_WEB/dist
