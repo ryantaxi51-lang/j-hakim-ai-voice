@@ -25,7 +25,13 @@ jobs:
           node-version: 22
 
       - name: Extract source archive
-        run: unzip -q source/J_HAKIM_AI_VOICE_WEB.zip -d workspace
+        shell: bash
+        run: |
+          mkdir -p workspace
+          unzip -q source/J_HAKIM_AI_VOICE_WEB.zip -d workspace || true
+          test -f workspace/J_HAKIM_AI_VOICE_WEB/package.json
+          test -f workspace/J_HAKIM_AI_VOICE_WEB/src/main.js
+          test -f workspace/J_HAKIM_AI_VOICE_WEB/index.html
 
       - name: Install dependencies
         working-directory: workspace/J_HAKIM_AI_VOICE_WEB
